@@ -6,9 +6,8 @@ PSCI 4319, UT Dallas · Shyntia Bhattarai
 
 ## Research question
 
-Did the November 3, 2026 House elections cause a disproportionate share of moderate Republicans
-to lose their seats? And among the members returning to the 120th Congress, did the ideological gap
-between Democrats and Republicans become wider?
+Did the 2026 House elections knock out moderate Republicans more than other Republicans? And once
+those members leave, are the parties that remain in the House further apart?
 
 ## Data
 

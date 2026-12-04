@@ -6,9 +6,9 @@ PSCI 4319, UT Dallas · Shyntia Bhattarai
 
 ## Research question
 
-Did the November 3, 2026 U.S. House elections disproportionately remove moderate Republicans?
-And among 119th-Congress House members who will return in the 120th, does the gap between party
-means on DW-NOMINATE dimension 1 mechanically widen?
+Did the November 3, 2026 House elections cause a disproportionate share of moderate Republicans
+to lose their seats? And among the members returning to the 120th Congress, did the ideological gap
+between Democrats and Republicans become wider?
 
 ## Data
 

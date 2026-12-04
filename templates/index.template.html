@@ -148,6 +148,14 @@
   </details>
 </section>
 
+<section id="limits">
+  <h2>What this does and does not show</h2>
+  <p>Moderate Republicans mostly hold competitive seats, so a wave against Republicans would remove them first even if voters were not punishing moderation itself.
+  This analysis does not control for how Republican or Democratic each district is, so it cannot separate those two explanations.
+  Any widening of the gap shown here is mechanical: it comes from who left the House (replacement), not from sitting members changing how they vote (conversion).
+  Newly elected members have no scores yet, so the gap in the 120th Congress could still move in either direction once they start voting.</p>
+</section>
+
 <section id="robustness">
   <h2>Does the answer depend on choices we made?</h2>
   <p class="lead">Each row re-runs the main numbers with one choice changed, next to the main result.</p>
@@ -190,6 +198,9 @@
     <li>Baseline: {{DECISION_1}}</li>
     <li>Counting a loss: {{DECISION_17}} Amended: {{DECISION_22}}</li>
   </ul>
+  <p><strong>Project records on GitHub:</strong> decision log <a href="https://github.com/shyntiabhattarai/HousePolarizationProject/blob/main/notes/decisions.md" target="_blank" rel="noopener">notes/decisions.md</a>,
+  AI collaboration log <a href="https://github.com/shyntiabhattarai/HousePolarizationProject/blob/main/notes/ai_log.md" target="_blank" rel="noopener">notes/ai_log.md</a>,
+  independent re-check <a href="https://github.com/shyntiabhattarai/HousePolarizationProject/blob/main/logs/independent_check.txt" target="_blank" rel="noopener">logs/independent_check.txt</a>.</p>
   <p><strong>Build:</strong> {{BUILD_TIME}}, commit <span class="mono">{{GIT_COMMIT}}</span>, Plotly.js {{PLOTLY_VERSION}} (inlined).
   Code and data: {{REPO_LINK}}.</p>
   <p>Built with Claude Code.</p>

@@ -78,6 +78,7 @@
     <li>Races that were still pending are excluded from the main result.</li>
     <li>Results are unofficial as of the source access dates ({{ACCESS_DATES}}).</li>
     <li>Members who left the House before Nov 3 are excluded.</li>
+    <li>Scenarios A and B in the robustness table show the result if every pending race goes either way.</li>
   </ul>
 </aside>
 
@@ -96,7 +97,7 @@
   <p class="lead">Each dot is one House member, placed by their DW-NOMINATE score; hollow shapes are members who are leaving.</p>
   <div id="dotplot-chart" class="chart" aria-label="Dot plot of members by DW-NOMINATE score"></div>
   <p class="note">Filled dots: returning members (blue Democrats, red Republicans). Hollow shapes: departing members,
-  with one shape and color per reason. Shaded bands: the pre-registered moderate zones. Dashed line: party mean before
+  with one shape and color per reason. Shaded bands: the moderate zones pre-specified in the project's decision log. Dashed line: party mean before
   departures; solid line: party mean after removing the groups ticked in the panel below. Dots and lines
   follow the scenario chosen in the panel, so they always match its numbers. Hover a dot for details;
   click a departing member to open their source page. Vertical spread within a band is random jitter so dots don't overlap.</p>
@@ -143,7 +144,7 @@
   Cross-check on the number of moderates: permutation p = {{Q1_P_COUNT}}; exact (hypergeometric) p = {{Q1_P_EXACT}}.</p>
   <details>
     <summary><span class="tag">EXPLORATORY</span> Other departure reasons, and Democrats</summary>
-    <p class="note">These were not the pre-registered test. Treat them as descriptive.</p>
+    <p class="note">These were not the test pre-specified in the project's decision log. Treat them as descriptive.</p>
     <ul>{{EXPLORATORY}}</ul>
   </details>
 </section>
@@ -153,7 +154,8 @@
   <p>Moderate Republicans mostly hold competitive seats, so a wave against Republicans would remove them first even if voters were not punishing moderation itself.
   This analysis does not control for how Republican or Democratic each district is, so it cannot separate those two explanations.
   Any widening of the gap shown here is mechanical: it comes from who left the House (replacement), not from sitting members changing how they vote (conversion).
-  Newly elected members have no scores yet, so the gap in the 120th Congress could still move in either direction once they start voting.</p>
+  Newly elected members have no scores yet, so the gap in the 120th Congress could still move in either direction once they start voting.
+  At least California and Texas redrew their House maps before 2026 (for example, Kiley moved from CA-3 to CA-6), so some losses may reflect new district lines rather than the wave itself.</p>
 </section>
 
 <section id="robustness">
@@ -165,7 +167,7 @@
     <tbody>{{ROBUSTNESS_ROWS}}</tbody>
   </table></div>
   <p class="note">"Change from G0" is each row's returning-only gap minus that row's own G0, the gap before anyone leaves.
-  Each check changes who is analysed, so each row starts from its own G0; that is why rows with the same returning-only gap can show different changes.
+  Gap before departures (G0) differs between rows because each check changes which members are included.
   Low-vote members are members with too few scored votes for a precise score (flagged under decision 4); that row drops them from the analysis.
   Same-party general-election losses are members who lost a general election to a candidate from their own party in a top-two race (decision 14); that row drops them from the analysis.</p>
 </section>
@@ -174,7 +176,7 @@
   <h2>Who left, and why</h2>
   <p class="lead">Every departure row behind this page, with links to the sources it was checked against.</p>
   <p class="note">Second sources were required for every loss and pending race. For voluntary departures (retired, ran for other office, resigned/died),
-  15 of 72 were checked as a random spot-check drawn before verification (seed 20261123); all 15 were confirmed and none needed a correction.
+  15 of 72 were randomly sampled before verification (seed 20261123) and cross-checked by Claude Code subagents; all 15 were confirmed and none needed a correction.
   The rest are marked "not sampled" and rely on Ballotpedia.</p>
   <div class="controls">
     <label>Party <select id="filter-party"><option value="">all</option><option>Democrat</option><option>Republican</option></select></label>
@@ -184,14 +186,10 @@
   <div class="table-wrap"><table id="departures-table">
     <thead><tr><th class="sortable">Name</th><th class="sortable">District</th><th class="sortable">Party</th>
       <th class="sortable">Score</th><th class="sortable">Moderate</th><th class="sortable">Reason</th>
-      <th class="sortable">Status</th><th class="sortable">Verified</th><th>Source</th><th>Second source</th></tr></thead>
+      <th class="sortable">Status</th><th class="sortable">AI cross-check</th><th>Source</th><th>Second source</th></tr></thead>
     <tbody>{{DEPARTURE_ROWS}}</tbody>
   </table></div>
-  <p class="note"><strong>Verified:</strong> Y = a second source (a state .gov page or a news report of an AP race call) confirmed the row;
-  N = the second source showed the member did not leave, so they count as returning (decision 19);
-  not sampled = a voluntary departure outside the spot-check (see the note above the table);
-  — = no second source could be found, so the row is excluded from the main result.
-  <strong>Moderate "not in B":</strong> the member is not in the baseline group B because they left the House before Election Day, so they get no moderate label.</p>
+  <p class="note"><strong>AI cross-check:</strong> Y / N = checked against the second source by Claude Code subagents (Nov 23); N = the second source showed the member did not leave; not sampled = outside the random spot-check; 'not in B' = not in the Nov 3 baseline.</p>
 </section>
 
 <footer id="methods">
@@ -204,18 +202,21 @@
   {{ACCESS_DATES}}), then checked against {{AI_SOURCE_FILES}} saved second-source files.
   Of {{N_DEP_ROWS}} departure rows, {{N_STATE}} have a state .gov second source and {{N_NEWS_AP}} a news article
   reporting an AP race call; {{N_UNRESOLVED}} could not be resolved and is excluded from the main result.</p>
-  <p><strong>Pre-registered definitions</strong> (quoted from the project's decision log):</p>
+  <p><strong>Definitions pre-specified in the project's decision log</strong> (first committed November 23, 2026; quoted word for word unless marked otherwise):</p>
   <ul>
     <li>Moderate: {{DECISION_6}} Cutoffs: Republican {{R_CUTOFF}}, Democrat {{D_CUTOFF}}. A Republican counts as moderate if their score is at or below the cutoff (≤); a Democrat if at or above it (≥).</li>
     <li>Baseline: {{DECISION_1}}</li>
-    <li>Counting a loss: {{DECISION_17}} Amended: {{DECISION_22}}</li>
+    <li>Counting a loss: a general-election loss counts only if the AI cross-check marked it Y (column <code>ai_verified</code>; the author column <code>verified_by_author</code> is not used),
+    its second source is a state election-results page, an AP source, or a news report that names AP as the caller,
+    and the call rests on an AP call, a certified state result, or an unofficial state result with a complete count, a top-two margin at or above a minimum margin set in the decision log and no recount request.
+    Losses that fail this test are removed from the analysis and reported separately.</li>
   </ul>
   <p><strong>Project records on GitHub:</strong> decision log <a href="https://github.com/shyntiabhattarai/HousePolarizationProject/blob/main/notes/decisions.md" target="_blank" rel="noopener">notes/decisions.md</a>,
   AI collaboration log <a href="https://github.com/shyntiabhattarai/HousePolarizationProject/blob/main/notes/ai_log.md" target="_blank" rel="noopener">notes/ai_log.md</a>,
   independent re-check <a href="https://github.com/shyntiabhattarai/HousePolarizationProject/blob/main/logs/independent_check.txt" target="_blank" rel="noopener">logs/independent_check.txt</a>.</p>
   <p><strong>Build:</strong> {{BUILD_TIME}}, commit <span class="mono">{{GIT_COMMIT}}</span>, Plotly.js {{PLOTLY_VERSION}} (inlined).
   Code and data: {{REPO_LINK}}.</p>
-  <p>Built with Claude Code.</p>
+  <p>Built with Claude Code (Claude Opus 5.5).</p>
 </footer>
 
 </main>

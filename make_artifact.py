@@ -69,9 +69,9 @@ SCENARIO_LABEL = {"main": "Main analysis", "scenario_A": "Scenario A: every pend
                   "scenario_B": "Scenario B: every pending incumbent wins",
                   "no_low_votes": "Without low-vote members",
                   "no_same_party_general": "Without same-party general-election losses",
-                  "state_sources_only": "Only losses confirmed by a state election website (.gov)",
-                  "certified_or_ap_only": "Only losses backed by a certified state result or a reported AP call",
-                  "decision17_check": "Cross-check: loss-counting rule re-applied from scratch (should match main)"}
+                  "state_sources_only": "Only losses whose second source is a state election-results page",
+                  "certified_or_ap_only": "Only losses called by AP or by a certified state result",
+                  "decision17_check": "Main loss filter re-applied independently (should match main)"}
 # Colors: party = conventional blue/red; reasons = validated (dataviz validate_palette.js,
 # light mode, all pairs) and always paired with a distinct hollow marker shape + legend label.
 PARTY_COLOR = {"Democrat": "#2a78d6", "Republican": "#e34948"}
@@ -315,10 +315,10 @@ def dotplot_spec(members, combos, summary):
         "shapes": shapes,
         "annotations": [
             {"x": d_cut, "xanchor": "left", "y": 0.47, "xref": "x", "yref": "y",
-             "text": "moderate (pre-registered: least liberal third)", "showarrow": False,
+             "text": "moderate (pre-specified in the project's decision log: least liberal third)", "showarrow": False,
              "font": {"size": 11, "color": "#52514e"}},
             {"x": r_cut, "xanchor": "right", "y": 1.47, "xref": "x", "yref": "y",
-             "text": "moderate (pre-registered: least conservative third)", "showarrow": False,
+             "text": "moderate (pre-specified in the project's decision log: least conservative third)", "showarrow": False,
              "font": {"size": 11, "color": "#52514e"}}],
     }
     return {"traces": by_scenario, "layout": layout}

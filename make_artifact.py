@@ -505,6 +505,7 @@ def render(paths, fixture, out_path):
         "N_UNRESOLVED": S.span("validation", "main", "both", "departures", "n_unresolved", "int"),
         "N_DEP_ROWS": S.span("validation", "main", "both", "departures", "n_rows", "int"),
         "R_CUTOFF": S.span("cutoffs", "main", "Republican", "B", "cutoff", "d3"),
+        "R_CUTOFF_D4": S.span("cutoffs", "main", "Republican", "B", "cutoff", "d4"),
         "D_CUTOFF": S.span("cutoffs", "main", "Democrat", "B", "cutoff", "d3"),
         "DECISION_1": f'<q class="quote" data-quote-of="notes/decisions.md">{esc(decision_text(1))}</q>',
         "DECISION_6": f'<q class="quote" data-quote-of="notes/decisions.md">{esc(decision_text(6))}</q>',

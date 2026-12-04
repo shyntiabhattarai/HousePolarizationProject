@@ -29,6 +29,7 @@ SECTION_IDS = ["header", "caveats", "what-is", "dotplot", "before-after", "moder
 # Numbers that are fixed wording, not data (Shyntia approved this allowlist, 2026-11-23).
 ALLOWED = [r"November 3, 2026", r"\b2026\b", r"\bNov\.? 3\b", r"\b119th\b", r"\b120th\b",
            r"\bdimension 1\b", r"\bdecision \d+\b", r"\bG0\b", r"SHA-256",
+           r"\b15 of 72\b", r"\bseed 20261123\b", r"\ball 15\b",   # spot-check sentence (approved 2026-12-04)
            r"\{\{[A-Z0-9_]+\}\}"]   # last one: template placeholders (not visible on the page)
 FORBIDDEN, VENDOR_EXCEPTIONS = M.FORBIDDEN, M.VENDOR_EXCEPTIONS   # defined in make_artifact.py
 

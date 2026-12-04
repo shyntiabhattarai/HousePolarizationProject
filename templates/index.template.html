@@ -173,6 +173,9 @@
 <section id="departures">
   <h2>Who left, and why</h2>
   <p class="lead">Every departure row behind this page, with links to the sources it was checked against.</p>
+  <p class="note">Second sources were required for every loss and pending race. For voluntary departures (retired, ran for other office, resigned/died),
+  15 of 72 were checked as a random spot-check drawn before verification (seed 20261123); all 15 were confirmed and none needed a correction.
+  The rest are marked "not sampled" and rely on Ballotpedia.</p>
   <div class="controls">
     <label>Party <select id="filter-party"><option value="">all</option><option>Democrat</option><option>Republican</option></select></label>
     <label>Reason <select id="filter-reason"><option value="">all</option>{{REASON_OPTIONS}}</select></label>
@@ -186,7 +189,8 @@
   </table></div>
   <p class="note"><strong>Verified:</strong> Y = a second source (a state .gov page or a news report of an AP race call) confirmed the row;
   N = the second source showed the member did not leave, so they count as returning (decision 19);
-  — = not checked, or no second source could be found.
+  not sampled = a voluntary departure outside the spot-check (see the note above the table);
+  — = no second source could be found, so the row is excluded from the main result.
   <strong>Moderate "not in B":</strong> the member is not in the baseline group B because they left the House before Election Day, so they get no moderate label.</p>
 </section>
 

@@ -402,6 +402,8 @@ def departures_rows(dep, members, baseline):
         district = num(float(r["district_code"]), "int", f"dep:{icpsr}|district_code")
         # display text only: rows with no second source (decision 21) are excluded from the main result
         status = "excluded: no second source" if analyze.UNRESOLVED_NOTE in r["notes"] else r["status"]
+        # display text only: voluntary departures outside the random spot-check sample (decision 21)
+        verified = r["ai_verified"] or ("not sampled" if r["reason"] in analyze.MAY_BE_SAMPLED else "—")
         src = f'<a href="{esc(r["source_url"])}" target="_blank" rel="noopener">{esc(domain(r["source_url"]))}</a>' \
             if r["source_url"] else "—"
         src2 = (f'<a href="{esc(r["ai_second_source_url"])}" target="_blank" rel="noopener">'
@@ -416,7 +418,7 @@ def departures_rows(dep, members, baseline):
             f'<td data-sort="{moderate}">{moderate}</td>'
             f'<td data-sort="{esc(r["reason"])}">{esc(r["reason"])}</td>'
             f'<td data-sort="{esc(status)}">{esc(status)}</td>'
-            f'<td data-sort="{esc(r["ai_verified"]) or "-"}">{esc(r["ai_verified"]) or "—"}</td>'
+            f'<td data-sort="{esc(verified)}">{esc(verified)}</td>'
             f"<td>{src}</td><td>{src2}</td></tr>")
     return "\n".join(out)
 

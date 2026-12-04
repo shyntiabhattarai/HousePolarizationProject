@@ -69,9 +69,9 @@ SCENARIO_LABEL = {"main": "Main analysis", "scenario_A": "Scenario A: every pend
                   "scenario_B": "Scenario B: every pending incumbent wins",
                   "no_low_votes": "Without low-vote members",
                   "no_same_party_general": "Without same-party general-election losses",
-                  "state_sources_only": "Only losses confirmed by a state .gov source (decision 22)",
-                  "certified_or_ap_only": "Only certified state results or AP-cited calls (decision 23)",
-                  "decision17_check": "Sanity check: decision 17 filter re-derived"}
+                  "state_sources_only": "Only losses confirmed by a state election website (.gov)",
+                  "certified_or_ap_only": "Only losses backed by a certified state result or a reported AP call",
+                  "decision17_check": "Cross-check: loss-counting rule re-applied from scratch (should match main)"}
 # Colors: party = conventional blue/red; reasons = validated (dataviz validate_palette.js,
 # light mode, all pairs) and always paired with a distinct hollow marker shape + legend label.
 PARTY_COLOR = {"Democrat": "#2a78d6", "Republican": "#e34948"}
@@ -400,6 +400,8 @@ def departures_rows(dep, members, baseline):
             sort_dim1 = float(base.loc[icpsr, "nominate_dim1"])
             moderate = "not in B"
         district = num(float(r["district_code"]), "int", f"dep:{icpsr}|district_code")
+        # display text only: rows with no second source (decision 21) are excluded from the main result
+        status = "excluded: no second source" if analyze.UNRESOLVED_NOTE in r["notes"] else r["status"]
         src = f'<a href="{esc(r["source_url"])}" target="_blank" rel="noopener">{esc(domain(r["source_url"]))}</a>' \
             if r["source_url"] else "—"
         src2 = (f'<a href="{esc(r["ai_second_source_url"])}" target="_blank" rel="noopener">'
@@ -413,7 +415,7 @@ def departures_rows(dep, members, baseline):
             f'<td data-sort="{sort_dim1:.6f}" data-type="number">{dim1}</td>'
             f'<td data-sort="{moderate}">{moderate}</td>'
             f'<td data-sort="{esc(r["reason"])}">{esc(r["reason"])}</td>'
-            f'<td data-sort="{esc(r["status"])}">{esc(r["status"])}</td>'
+            f'<td data-sort="{esc(status)}">{esc(status)}</td>'
             f'<td data-sort="{esc(r["ai_verified"]) or "-"}">{esc(r["ai_verified"]) or "—"}</td>'
             f"<td>{src}</td><td>{src2}</td></tr>")
     return "\n".join(out)

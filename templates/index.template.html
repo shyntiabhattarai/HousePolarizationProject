@@ -164,6 +164,10 @@
       <th>Gap, returning only</th><th>Change from G0</th></tr></thead>
     <tbody>{{ROBUSTNESS_ROWS}}</tbody>
   </table></div>
+  <p class="note">"Change from G0" is each row's returning-only gap minus that row's own G0, the gap before anyone leaves.
+  Each check changes who is analysed, so each row starts from its own G0; that is why rows with the same returning-only gap can show different changes.
+  Low-vote members are members with too few scored votes for a precise score (flagged under decision 4); that row drops them from the analysis.
+  Same-party general-election losses are members who lost a general election to a candidate from their own party in a top-two race (decision 14); that row drops them from the analysis.</p>
 </section>
 
 <section id="departures">
@@ -180,6 +184,10 @@
       <th class="sortable">Status</th><th class="sortable">Verified</th><th>Source</th><th>Second source</th></tr></thead>
     <tbody>{{DEPARTURE_ROWS}}</tbody>
   </table></div>
+  <p class="note"><strong>Verified:</strong> Y = a second source (a state .gov page or a news report of an AP race call) confirmed the row;
+  N = the second source showed the member did not leave, so they count as returning (decision 19);
+  — = not checked, or no second source could be found.
+  <strong>Moderate "not in B":</strong> the member is not in the baseline group B because they left the House before Election Day, so they get no moderate label.</p>
 </section>
 
 <footer id="methods">
@@ -191,10 +199,10 @@
   <p><strong>Departures:</strong> drafted from {{SNAPSHOT_COUNT}} Ballotpedia pages saved as raw HTML (accessed
   {{ACCESS_DATES}}), then checked against {{AI_SOURCE_FILES}} saved second-source files.
   Of {{N_DEP_ROWS}} departure rows, {{N_STATE}} have a state .gov second source and {{N_NEWS_AP}} a news article
-  reporting an AP race call; {{N_UNRESOLVED}} could not be resolved and are excluded from the main result.</p>
+  reporting an AP race call; {{N_UNRESOLVED}} could not be resolved and is excluded from the main result.</p>
   <p><strong>Pre-registered definitions</strong> (quoted from the project's decision log):</p>
   <ul>
-    <li>Moderate: {{DECISION_6}} Cutoffs: Republican {{R_CUTOFF}}, Democrat {{D_CUTOFF}}.</li>
+    <li>Moderate: {{DECISION_6}} Cutoffs: Republican {{R_CUTOFF}}, Democrat {{D_CUTOFF}}. A Republican counts as moderate if their score is at or below the cutoff (≤); a Democrat if at or above it (≥).</li>
     <li>Baseline: {{DECISION_1}}</li>
     <li>Counting a loss: {{DECISION_17}} Amended: {{DECISION_22}}</li>
   </ul>
